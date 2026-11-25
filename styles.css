@@ -244,3 +244,14 @@
 .section-dock a[aria-current],.section-dock a:hover,.section-dock a:focus-visible{background:#f3d6df;color:#a80e47}
 .dock-flower{display:grid;place-items:center;color:#c35d83;font-size:20px;width:34px;flex:none}
 @media(max-width:700px){.section-dock{width:auto;max-width:calc(100% - 20px);padding:5px;scrollbar-width:none}.section-dock::-webkit-scrollbar{display:none}.section-dock a{font-size:11px;padding:9px 10px}.dock-flower{width:25px;font-size:17px}}
+
+/* A bow blooms into the journey and the section dock sits at the lower left. */
+.journey-orb{background:none}
+.journey-orb::before,.journey-orb::after{content:"";position:absolute;inset:0}
+.journey-orb::before{border-radius:50%;background:#f8e8ed;opacity:var(--bow-background,0)}
+.journey-orb::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'%3E%3Cg fill='%23f8e8ed'%3E%3Cpath d='M480 479C375 367 237 266 186 302c-61 44-45 232 20 256 69 25 181-12 274-58zM520 479c105-112 243-213 294-177 61 44 45 232-20 256-69 25-181-12-274-58z'/%3E%3Cpath d='M475 507c-29 72-80 158-130 224l101-18 47 70 23-263zM525 507c29 72 80 158 130 224l-101-18-47 70-23-263z'/%3E%3Crect x='463' y='451' width='74' height='82' rx='32'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;opacity:calc(1 - var(--bow-background,0))}
+.section-dock{left:18px;bottom:18px;transform:none;gap:2px;padding:6px;border-radius:24px;overflow-x:auto;justify-content:flex-start}
+.section-dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:56px;padding:8px 9px;border-radius:17px;font-size:10px;font-weight:700;line-height:1}
+.section-dock svg{width:20px;height:20px;flex:none}
+.section-dock a[aria-current]{background:#f3d6df;color:#a80e47}
+@media(max-width:700px){.section-dock{left:10px;bottom:10px;max-width:calc(100% - 20px);width:auto}.section-dock a{min-width:48px;padding:7px 6px;font-size:9px}.section-dock svg{width:19px;height:19px}}

@@ -63,6 +63,7 @@
    const progress = Math.max(0, Math.min(1, -rect.top / Math.max(1, journey.offsetHeight - innerHeight)));
    const travel = Math.max(0, track.scrollWidth - innerWidth);
    journey.style.setProperty('--orb-scale', String(Math.min(1, .025 + progress * 8)));
+   journey.style.setProperty('--bow-background', String(Math.min(1, Math.max(0, (progress - .015) * 15))));
    journey.style.setProperty('--journey-opacity', String(Math.min(1, Math.max(0, (progress - .04) * 9))));
    journey.style.setProperty('--journey-x', `${-travel * Math.min(1, Math.max(0, (progress - .16) / .72))}px`);
    scheduled = false;
