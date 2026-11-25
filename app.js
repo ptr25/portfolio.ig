@@ -42,4 +42,21 @@
   });
  }
 
+ const journey = document.querySelector('.journey');
+ const track = document.querySelector('.journey-track');
+ if (journey && track && !reduced) {
+  let scheduled = false;
+  const updateJourney = () => {
+   const rect = journey.getBoundingClientRect();
+   const progress = Math.max(0, Math.min(1, -rect.top / Math.max(1, journey.offsetHeight - innerHeight)));
+   const travel = Math.max(0, track.scrollWidth - innerWidth);
+   journey.style.setProperty('--orb-scale', String(Math.min(1, .04 + progress * 8)));
+   journey.style.setProperty('--journey-opacity', String(Math.min(1, Math.max(0, (progress - .04) * 9))));
+   journey.style.setProperty('--journey-x', `${-travel * Math.min(1, Math.max(0, (progress - .16) / .72))}px`);
+   scheduled = false;
+  };
+  const schedule = () => { if (!scheduled) { scheduled = true; requestAnimationFrame(updateJourney); } };
+  addEventListener('scroll', schedule, {passive:true}); addEventListener('resize', schedule); updateJourney();
+ }
+
 })();
