@@ -42,6 +42,18 @@
   });
  }
 
+ const navLinks = document.querySelectorAll('.section-dock a');
+ if ('IntersectionObserver' in window) {
+  const navObserver = new IntersectionObserver(entries => {
+   entries.forEach(entry => {
+    if (entry.isIntersecting) navLinks.forEach(link => {
+     if (link.getAttribute('href') === `#${entry.target.id}`) link.setAttribute('aria-current', 'location');
+     else link.removeAttribute('aria-current');
+    });
+   });
+  }, {rootMargin:'-30% 0px -55% 0px'});
+  navLinks.forEach(link => { const section = document.querySelector(link.getAttribute('href')); if (section) navObserver.observe(section); });
+ }
  const journey = document.querySelector('.journey');
  const track = document.querySelector('.journey-track');
  if (journey && track && !reduced) {
@@ -50,7 +62,7 @@
    const rect = journey.getBoundingClientRect();
    const progress = Math.max(0, Math.min(1, -rect.top / Math.max(1, journey.offsetHeight - innerHeight)));
    const travel = Math.max(0, track.scrollWidth - innerWidth);
-   journey.style.setProperty('--orb-scale', String(Math.min(1, .04 + progress * 8)));
+   journey.style.setProperty('--orb-scale', String(Math.min(1, .025 + progress * 8)));
    journey.style.setProperty('--journey-opacity', String(Math.min(1, Math.max(0, (progress - .04) * 9))));
    journey.style.setProperty('--journey-x', `${-travel * Math.min(1, Math.max(0, (progress - .16) / .72))}px`);
    scheduled = false;
