@@ -1,3 +1,3 @@
 # My portfolio ig ?
 
-Live site: https://ptr25.github.io/
+Live site: https://pranathi.me/
