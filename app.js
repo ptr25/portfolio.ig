@@ -54,6 +54,8 @@
   }, {rootMargin:'-30% 0px -55% 0px'});
   navLinks.forEach(link => { const section = document.querySelector(link.getAttribute('href')); if (section) navObserver.observe(section); });
  }
+ const crevixDialog = document.querySelector('.crevix-dialog');
+ document.querySelector('.crevix-trigger')?.addEventListener('click', () => crevixDialog?.showModal());
  const journey = document.querySelector('.journey');
  const track = document.querySelector('.journey-track');
  if (journey && track && !reduced) {
