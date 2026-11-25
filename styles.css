@@ -169,6 +169,8 @@
 .size-sm{width:94px;height:124px}
 .size-md{width:108px;height:142px}
 .size-lg{width:118px;height:156px}
+.size-square{width:116px;height:116px}
+.size-wide{width:152px;height:92px}
 .memory-photo img{display:block;width:100%;height:100%;object-fit:cover;background:#f2e8e8}
 .memory-photo:nth-child(2) img{object-position:center 42%}
 .memory-template{padding:9px 9px 32px}
@@ -207,6 +209,8 @@
  .size-sm{width:56px;height:76px}
  .size-md{width:64px;height:86px}
  .size-lg{width:72px;height:96px}
+ .size-square{width:68px;height:68px}
+ .size-wide{width:88px;height:54px}
  .memory-flower{width:34px;height:34px}
  .flower-one{left:1%;bottom:33px;--flower-delay:220ms}
  .flower-two{right:1%;bottom:34px;width:38px;height:38px;--flower-delay:370ms}
