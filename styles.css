@@ -281,3 +281,4 @@
 /* Photographs sit alongside the journey, like small prints. */
 .journey-photo{margin:0;padding:12px;width:min(330px,72vw);align-self:stretch;justify-content:space-between;gap:10px}.journey-photo img{display:block;width:100%;height:clamp(145px,27vh,230px);object-fit:contain;background:#f5e5e9;border-radius:9px}.journey-photo figcaption{padding:0 4px 3px;font-size:13px;font-weight:700;color:#a80e47}
 @media(max-height:650px){.journey-photo{padding:9px}.journey-photo img{height:clamp(110px,23vh,170px)}}
+.journey-card .crevix-trigger{align-self:flex-start;margin-top:16px;font-size:14px;font-weight:700;text-align:left;line-height:1.3}
