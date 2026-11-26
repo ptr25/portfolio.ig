@@ -285,3 +285,11 @@
 /* Reveal the centered dock after leaving the top of the page. */
 @media all{.section-dock{left:50%;max-width:calc(100vw - 24px);transform:translateX(-50%);transition:opacity .25s ease,transform .25s ease,visibility .25s}.js .section-dock:not(.dock-visible){opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,12px)}}
 @media(prefers-reduced-motion:reduce){.section-dock{transition:none}}
+/* A single highlight moves between the dock items. */
+@media all{.section-dock{left:max(35px,calc((100vw - 1120px)/2));max-width:calc(100vw - max(35px, (100vw - 1120px)/2) - 12px);transform:none}.js .section-dock:not(.dock-visible){transform:translateY(12px)}}
+@media(max-width:700px){.section-dock{left:max(27px,calc((100vw - 430px)/2));max-width:calc(100vw - max(27px, (100vw - 430px)/2) - 10px)}}
+@media(max-width:380px){.section-dock{left:20px;max-width:calc(100vw - 30px)}}
+.section-dock .dock-highlight{position:absolute;left:0;top:0;width:0;height:0;border-radius:999px;background:rgba(244,212,223,.88);pointer-events:none;z-index:0}
+.section-dock .dock-highlight.ready{transition:transform .35s cubic-bezier(.22,1,.36,1),width .35s cubic-bezier(.22,1,.36,1),height .35s ease,top .35s ease}
+.section-dock a{position:relative;z-index:1}.section-dock a[aria-current]{background:transparent}.section-dock a[aria-current]:hover{background:transparent}
+@media(prefers-reduced-motion:reduce){.section-dock .dock-highlight.ready{transition:none}}

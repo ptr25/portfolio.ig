@@ -55,6 +55,24 @@
   updateDock();
  }
  const navLinks = document.querySelectorAll('.section-dock a');
+ const highlight = document.querySelector('.dock-highlight');
+ const moveHighlight = () => {
+  const current = dock?.querySelector('a[aria-current]');
+  if (!current || !highlight) return;
+  const dockRect = dock.getBoundingClientRect();
+  const linkRect = current.getBoundingClientRect();
+  highlight.style.transform = `translateX(${linkRect.left - dockRect.left + dock.scrollLeft - dock.clientLeft}px)`;
+  highlight.style.width = `${linkRect.width}px`;
+  highlight.style.height = `${linkRect.height}px`;
+  highlight.style.top = `${linkRect.top - dockRect.top - dock.clientTop}px`;
+ };
+ if (dock && highlight) {
+  moveHighlight();
+  requestAnimationFrame(() => highlight.classList.add('ready'));
+  if ('ResizeObserver' in window) { const observer = new ResizeObserver(moveHighlight); observer.observe(dock); navLinks.forEach(link => observer.observe(link)); }
+  addEventListener('resize', moveHighlight);
+  dock.addEventListener('scroll', moveHighlight, {passive:true});
+ }
  if ('IntersectionObserver' in window) {
   const navObserver = new IntersectionObserver(entries => {
    entries.forEach(entry => {
@@ -62,6 +80,7 @@
      if (link.getAttribute('href') === `#${entry.target.id}`) link.setAttribute('aria-current', 'location');
      else link.removeAttribute('aria-current');
     });
+    if (entry.isIntersecting) requestAnimationFrame(moveHighlight);
    });
   }, {rootMargin:'-30% 0px -55% 0px'});
   navLinks.forEach(link => { const section = document.querySelector(link.getAttribute('href')); if (section) navObserver.observe(section); });
