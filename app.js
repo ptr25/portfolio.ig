@@ -42,6 +42,19 @@
   });
  }
 
+ const laptopToggle = document.getElementById('laptop-toggle');
+ const techPaper = document.getElementById('tech-paper');
+ const paperClose = document.getElementById('paper-close');
+ if (laptopToggle && techPaper && paperClose) {
+  const setPaper = open => {
+   techPaper.hidden = !open;
+   laptopToggle.setAttribute('aria-expanded', String(open));
+   laptopToggle.setAttribute('aria-label', open ? 'Close tech stack' : 'Open tech stack');
+   laptopToggle.classList.toggle('is-open', open);
+  };
+  laptopToggle.addEventListener('click', () => setPaper(techPaper.hidden));
+  paperClose.addEventListener('click', () => { setPaper(false); laptopToggle.focus(); });
+ }
  const dock = document.querySelector('.section-dock');
  const hero = document.getElementById('home');
  if (dock && hero) {
