@@ -278,3 +278,6 @@
 /* Keep the longer journey readable on shorter screens. */
 .journey-card{display:flex;flex-direction:column;justify-content:flex-start}.journey-card p{margin:0;line-height:1.45}.journey-card a{margin-top:16px;color:#a80e47;font-size:14px;font-weight:700;text-underline-offset:4px}.journey-heading h2{font-size:clamp(38px,5.8vw,82px)}
 @media(max-height:650px){.journey-content{padding:2vh 0 9vh}.journey-heading h2{font-size:clamp(34px,5vw,60px);margin:5px 0}.journey-heading p{margin:5px 0}.journey-viewport{padding:12px 0}.journey-card{min-height:0;padding:20px}.journey-card h3{margin:14px 0 8px;font-size:23px}.journey-card p{font-size:14px}}
+/* Photographs sit alongside the journey, like small prints. */
+.journey-photo{margin:0;padding:12px;width:min(330px,72vw);align-self:stretch;justify-content:space-between;gap:10px}.journey-photo img{display:block;width:100%;height:clamp(145px,27vh,230px);object-fit:contain;background:#f5e5e9;border-radius:9px}.journey-photo figcaption{padding:0 4px 3px;font-size:13px;font-weight:700;color:#a80e47}
+@media(max-height:650px){.journey-photo{padding:9px}.journey-photo img{height:clamp(110px,23vh,170px)}}
