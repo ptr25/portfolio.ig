@@ -282,3 +282,6 @@
 .journey-photo{margin:0;padding:12px;width:min(330px,72vw);align-self:stretch;justify-content:space-between;gap:10px}.journey-photo img{display:block;width:100%;height:clamp(145px,27vh,230px);object-fit:contain;background:#f5e5e9;border-radius:9px}.journey-photo figcaption{padding:0 4px 3px;font-size:13px;font-weight:700;color:#a80e47}
 @media(max-height:650px){.journey-photo{padding:9px}.journey-photo img{height:clamp(110px,23vh,170px)}}
 .journey-card .crevix-trigger{align-self:flex-start;margin-top:16px;font-size:14px;font-weight:700;text-align:left;line-height:1.3}
+/* Reveal the centered dock after leaving the top of the page. */
+@media all{.section-dock{left:50%;max-width:calc(100vw - 24px);transform:translateX(-50%);transition:opacity .25s ease,transform .25s ease,visibility .25s}.js .section-dock:not(.dock-visible){opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,12px)}}
+@media(prefers-reduced-motion:reduce){.section-dock{transition:none}}

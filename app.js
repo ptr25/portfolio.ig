@@ -42,6 +42,18 @@
   });
  }
 
+ const dock = document.querySelector('.section-dock');
+ const hero = document.getElementById('home');
+ if (dock && hero) {
+  const updateDock = () => {
+   const visible = window.scrollY > Math.min(hero.offsetHeight * .55, 480);
+   dock.classList.toggle('dock-visible', visible);
+   dock.inert = !visible;
+  };
+  addEventListener('scroll', updateDock, {passive:true});
+  addEventListener('resize', updateDock);
+  updateDock();
+ }
  const navLinks = document.querySelectorAll('.section-dock a');
  if ('IntersectionObserver' in window) {
   const navObserver = new IntersectionObserver(entries => {
