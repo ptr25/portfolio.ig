@@ -264,3 +264,14 @@
 .hero .listening{background:#ecc6d6;min-width:0}.listening-label{display:block;font-size:clamp(19px,2vw,25px);line-height:1.25}.listening-track{display:block;margin-top:12px;color:#fff;background:#2c2e39;border-radius:15px;padding:7px 11px;font-size:clamp(16px,1.8vw,22px);line-height:1.2;overflow-wrap:anywhere}.listening-artist{margin-top:8px;font-size:14px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
 /* Align the track title and artist with the listening heading. */
 .listening{text-align:left}.listening-track{width:fit-content;max-width:calc(100% + 11px);margin-left:-11px;text-align:left}.listening-artist{color:#d8125b;text-align:left}
+
+/* Translucent dock with a pill for the current section. */
+.section-dock{gap:3px;padding:7px 9px;border:1px solid #fff9;border-radius:999px;background:rgba(255,250,248,.72);box-shadow:0 10px 32px #70425124;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.section-dock a{flex:none;display:flex;flex-direction:row;gap:0;min-width:42px;height:42px;padding:0 11px;border-radius:999px;color:#9e6b7e;font-size:12px;line-height:1;transition:background .25s,color .25s}
+.section-dock svg{width:20px;height:20px;flex:none}
+.section-dock a span{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .25s ease,opacity .2s,margin .25s}
+.section-dock a[aria-current]{gap:0;color:#a80e47;background:rgba(244,212,223,.88)}
+.section-dock a[aria-current] span,.section-dock a:focus-visible span{max-width:90px;opacity:1;margin-left:8px}
+.section-dock a:hover,.section-dock a:focus-visible{color:#a80e47;background:rgba(244,212,223,.72)}
+@media(max-width:700px){.section-dock{padding:6px;gap:1px}.section-dock a{min-width:37px;height:38px;padding:0 9px;font-size:11px}.section-dock svg{width:18px;height:18px}}
+@media(prefers-reduced-motion:reduce){.section-dock a,.section-dock a span{transition:none}}
