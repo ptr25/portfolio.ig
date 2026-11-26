@@ -54,6 +54,25 @@
   }, {rootMargin:'-30% 0px -55% 0px'});
   navLinks.forEach(link => { const section = document.querySelector(link.getAttribute('href')); if (section) navObserver.observe(section); });
  }
+ const trackEl = document.getElementById('spotify-track');
+ const artistEl = document.getElementById('spotify-artist');
+ if (trackEl && artistEl) {
+  const updateListening = async () => {
+   try {
+    const response = await fetch('https://pranathi-spotify-now.onrender.com/now-playing', {cache:'no-store'});
+    if (!response.ok) throw new Error('unavailable');
+    const data = await response.json();
+    if (data.status === 'playing' && data.title && data.artist) {
+     trackEl.textContent = data.title;
+     artistEl.textContent = data.artist;
+    } else {
+     trackEl.textContent = data.status === 'idle' ? 'taking a music break' : 'music is offline';
+     artistEl.textContent = 'on Spotify ♫';
+    }
+   } catch { trackEl.textContent = 'music is offline'; artistEl.textContent = 'on Spotify ♫'; }
+  };
+  updateListening(); setInterval(updateListening, 60000);
+ }
  const crevixDialog = document.querySelector('.crevix-dialog');
  document.querySelector('.crevix-trigger')?.addEventListener('click', () => crevixDialog?.showModal());
  const journey = document.querySelector('.journey');

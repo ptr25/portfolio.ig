@@ -261,3 +261,4 @@
 @media(min-width:701px){.section-dock{left:max(35px,calc((100vw - 1120px)/2));max-width:calc(100vw - max(35px, (100vw - 1120px)/2) - 12px)}}
 @media(max-width:700px){.section-dock{left:max(27px,calc((100vw - 430px)/2));max-width:calc(100vw - max(27px, (100vw - 430px)/2) - 10px)}}
 @media(max-width:380px){.section-dock{left:20px;max-width:calc(100vw - 30px)}}
+.hero .listening{background:#ecc6d6;min-width:0}.listening-label{display:block;font-size:clamp(19px,2vw,25px);line-height:1.25}.listening-track{display:block;margin-top:12px;color:#fff;background:#2c2e39;border-radius:15px;padding:7px 11px;font-size:clamp(16px,1.8vw,22px);line-height:1.2;overflow-wrap:anywhere}.listening-artist{margin-top:8px;font-size:14px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
