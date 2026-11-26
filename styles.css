@@ -275,3 +275,6 @@
 .section-dock a:hover,.section-dock a:focus-visible{color:#a80e47;background:rgba(244,212,223,.72)}
 @media(max-width:700px){.section-dock{padding:6px;gap:1px}.section-dock a{min-width:37px;height:38px;padding:0 9px;font-size:11px}.section-dock svg{width:18px;height:18px}}
 @media(prefers-reduced-motion:reduce){.section-dock a,.section-dock a span{transition:none}}
+/* Keep the longer journey readable on shorter screens. */
+.journey-card{display:flex;flex-direction:column;justify-content:flex-start}.journey-card p{margin:0;line-height:1.45}.journey-card a{margin-top:16px;color:#a80e47;font-size:14px;font-weight:700;text-underline-offset:4px}.journey-heading h2{font-size:clamp(38px,5.8vw,82px)}
+@media(max-height:650px){.journey-content{padding:2vh 0 9vh}.journey-heading h2{font-size:clamp(34px,5vw,60px);margin:5px 0}.journey-heading p{margin:5px 0}.journey-viewport{padding:12px 0}.journey-card{min-height:0;padding:20px}.journey-card h3{margin:14px 0 8px;font-size:23px}.journey-card p{font-size:14px}}

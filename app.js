@@ -79,6 +79,8 @@
  const track = document.querySelector('.journey-track');
  if (journey && track && !reduced) {
   let scheduled = false;
+  const resizeJourney = () => { const travel = Math.max(0, track.scrollWidth - innerWidth); journey.style.height = `${innerHeight + travel / .72}px`; };
+  resizeJourney();
   const updateJourney = () => {
    const rect = journey.getBoundingClientRect();
    const progress = Math.max(0, Math.min(1, -rect.top / Math.max(1, journey.offsetHeight - innerHeight)));
@@ -90,7 +92,9 @@
    scheduled = false;
   };
   const schedule = () => { if (!scheduled) { scheduled = true; requestAnimationFrame(updateJourney); } };
-  addEventListener('scroll', schedule, {passive:true}); addEventListener('resize', schedule); updateJourney();
+  addEventListener('scroll', schedule, {passive:true}); addEventListener('resize', () => { resizeJourney(); schedule(); });
+  track.addEventListener('focusin', event => { const card = event.target.closest('.journey-card'); if (!card) return; const travel = Math.max(1, track.scrollWidth - innerWidth); const position = Math.max(0, Math.min(1, (card.offsetLeft - innerWidth * .15) / travel)); window.scrollTo({top: window.scrollY + journey.getBoundingClientRect().top + (journey.offsetHeight - innerHeight) * (.16 + .72 * position), behavior:'smooth'}); });
+  updateJourney();
  }
 
 })();
