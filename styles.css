@@ -757,9 +757,6 @@
   height: auto;
   max-height: clamp(110px, 31svh, 225px);
 }
-.journey-runway-photos {
-  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
-}
 .journey-print-button .rank-poster {
   max-width: min(100%, 220px);
   margin: 0 auto;
@@ -852,7 +849,6 @@
   .journey-card p { font-size: 14px; }
   .journey-heading h2 { font-size: clamp(30px, 8vw, 44px); }
   .journey-viewport { padding: 16px 0; }
-  .journey-runway-photos img { height: clamp(70px, 14svh, 115px); }
 }
 
 @media (max-height: 680px) {
@@ -868,7 +864,6 @@
   .journey-clubs h3 { font-size: clamp(20px, 5.3vw, 24px); }
   .journey-clubs .journey-tabs { gap: 4px; margin-bottom: 8px; }
   .journey-clubs .journey-tabs button { padding: 5px 8px; min-height: 34px; }
-  .journey-runway-photos { margin-top: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
