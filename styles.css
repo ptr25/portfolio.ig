@@ -365,8 +365,14 @@
   filter: saturate(.66);
 }
 
-.memory-strip img:last-child {
-  object-position: 31% 54%;
+.memory-strip-portrait {
+  overflow: hidden;
+}
+
+.memory-strip-portrait img {
+  object-position: left center;
+  transform: scale(1.32);
+  transform-origin: left 42%;
 }
 
 .memory-photo-stage {
