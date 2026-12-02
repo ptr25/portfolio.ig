@@ -30,21 +30,22 @@
  }
 
  const mailToggle = document.getElementById('mail-toggle');
- const mailStage = document.getElementById('mail-stage');
+ const mailSection = document.getElementById('moments');
+ const mailHeading = document.getElementById('moments-title');
  const memoryCards = document.getElementById('memory-cards');
  const postcard = document.getElementById('pranathi-postcard');
- if (mailToggle && mailStage && memoryCards && postcard) {
+ const mailAction = mailToggle?.querySelector('.mail-action');
+ if (mailSection && mailToggle && mailHeading && memoryCards && postcard && mailAction) {
   mailToggle.addEventListener('click', () => {
-   if (mailStage.classList.contains('is-open')) {
-    postcard.showModal();
-    return;
+   const open = mailSection.classList.toggle('is-open');
+   mailHeading.hidden = !open;
+   postcard.hidden = !open;
+   memoryCards.setAttribute('aria-hidden', String(!open));
+   mailToggle.setAttribute('aria-expanded', String(open));
+   mailAction.textContent = open ? 'Close the letter' : 'A small letter from Pranathi';
+   if (open && mailHeading.getBoundingClientRect().top < 12) {
+    mailSection.scrollIntoView({block:'start', behavior: reduced ? 'instant' : 'smooth'});
    }
-   mailStage.classList.add('is-open');
-   memoryCards.removeAttribute('aria-hidden');
-   mailToggle.removeAttribute('aria-expanded');
-   mailToggle.setAttribute('aria-controls', postcard.id);
-   mailToggle.setAttribute('aria-haspopup', 'dialog');
-   mailToggle.firstChild.textContent = 'A small letter from Pranathi ';
   });
  }
 
