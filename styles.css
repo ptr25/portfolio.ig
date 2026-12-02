@@ -870,12 +870,3 @@
 @media (prefers-reduced-motion: reduce) {
   .postcard-reveal:not([hidden]) .postcard-paper { animation: none; }
 }
-
-.contact-grid .email-tile,
-.contact-grid .email-tile:hover {
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-}
-
-.contact-grid .email-tile:hover { transform: none; }
