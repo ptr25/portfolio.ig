@@ -32,13 +32,19 @@
  const mailToggle = document.getElementById('mail-toggle');
  const mailStage = document.getElementById('mail-stage');
  const memoryCards = document.getElementById('memory-cards');
- if (mailToggle && mailStage && memoryCards) {
+ const postcard = document.getElementById('pranathi-postcard');
+ if (mailToggle && mailStage && memoryCards && postcard) {
   mailToggle.addEventListener('click', () => {
-   const isOpen = mailToggle.getAttribute('aria-expanded') !== 'true';
-   mailToggle.setAttribute('aria-expanded', String(isOpen));
-   mailStage.classList.toggle('is-open', isOpen);
-   memoryCards.setAttribute('aria-hidden', String(!isOpen));
-   mailToggle.firstChild.textContent = isOpen ? 'Close the envelope ' : 'Open the envelope ';
+   if (mailStage.classList.contains('is-open')) {
+    postcard.showModal();
+    return;
+   }
+   mailStage.classList.add('is-open');
+   memoryCards.removeAttribute('aria-hidden');
+   mailToggle.removeAttribute('aria-expanded');
+   mailToggle.setAttribute('aria-controls', postcard.id);
+   mailToggle.setAttribute('aria-haspopup', 'dialog');
+   mailToggle.firstChild.textContent = 'A small letter from Pranathi ';
   });
  }
 
@@ -104,15 +110,68 @@
   };
   updateListening(); setInterval(updateListening, 60000);
  }
- const crevixDialog = document.querySelector('.crevix-dialog');
- document.querySelector('.crevix-trigger')?.addEventListener('click', () => crevixDialog?.showModal());
+ document.querySelectorAll('[data-open-dialog]').forEach(button => {
+  const dialog = document.getElementById(button.dataset.openDialog);
+  button.addEventListener('click', () => dialog?.showModal());
+ });
+
+ const clubTabList = document.querySelector('.journey-tabs');
+ if (clubTabList) {
+  const tabs = Array.from(clubTabList.querySelectorAll('button'));
+  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+  const selectTab = selected => {
+   tabs.forEach((tab, index) => {
+    const active = tab === selected;
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+    panels[index].hidden = !active;
+   });
+  };
+  clubTabList.setAttribute('role', 'tablist');
+  tabs.forEach((tab, index) => {
+   tab.setAttribute('role', 'tab');
+   panels[index].setAttribute('role', 'tabpanel');
+   panels[index].setAttribute('aria-labelledby', tab.id);
+   panels[index].tabIndex = 0;
+   tab.addEventListener('click', () => selectTab(tab));
+  });
+  clubTabList.addEventListener('keydown', event => {
+   const index = tabs.indexOf(event.target);
+   const offsets = { ArrowLeft: -1, ArrowRight: 1 };
+   let nextIndex;
+   if (event.key === 'Home') nextIndex = 0;
+   else if (event.key === 'End') nextIndex = tabs.length - 1;
+   else if (event.key in offsets) nextIndex = (index + offsets[event.key] + tabs.length) % tabs.length;
+   else return;
+   event.preventDefault();
+   selectTab(tabs[nextIndex]);
+   tabs[nextIndex].focus();
+  });
+  selectTab(tabs[0]);
+ }
+
  const journey = document.querySelector('.journey');
  const track = document.querySelector('.journey-track');
- if (journey && track && !reduced) {
+ const journeyContent = document.querySelector('.journey-content');
+ const journeySticky = document.querySelector('.journey-sticky');
+ const allowPinnedJourney = window.matchMedia('(prefers-reduced-motion: no-preference)');
+ if (journey && track && journeyContent && journeySticky) {
   let scheduled = false;
-  const resizeJourney = () => { const travel = Math.max(0, track.scrollWidth - innerWidth); journey.style.height = `${innerHeight + travel / .72}px`; };
-  resizeJourney();
+  let pinned = false;
+  const resizeJourney = () => {
+   journey.classList.toggle('is-scroll-driven', allowPinnedJourney.matches);
+   pinned = allowPinnedJourney.matches && journeyContent.offsetHeight <= journeySticky.clientHeight;
+   journey.classList.toggle('is-scroll-driven', pinned);
+   if (pinned) {
+    const travel = Math.max(0, track.scrollWidth - innerWidth);
+    journey.style.height = `${innerHeight + travel / .72}px`;
+   } else {
+    journey.style.removeProperty('height');
+   }
+  };
   const updateJourney = () => {
+   scheduled = false;
+   if (!pinned) return;
    const rect = journey.getBoundingClientRect();
    const progress = Math.max(0, Math.min(1, -rect.top / Math.max(1, journey.offsetHeight - innerHeight)));
    const travel = Math.max(0, track.scrollWidth - innerWidth);
@@ -120,11 +179,28 @@
    journey.style.setProperty('--bow-background', String(Math.min(1, Math.max(0, (progress - .015) * 15))));
    journey.style.setProperty('--journey-opacity', String(Math.min(1, Math.max(0, (progress - .04) * 9))));
    journey.style.setProperty('--journey-x', `${-travel * Math.min(1, Math.max(0, (progress - .16) / .72))}px`);
-   scheduled = false;
   };
   const schedule = () => { if (!scheduled) { scheduled = true; requestAnimationFrame(updateJourney); } };
-  addEventListener('scroll', schedule, {passive:true}); addEventListener('resize', () => { resizeJourney(); schedule(); });
-  track.addEventListener('focusin', event => { const card = event.target.closest('.journey-card'); if (!card) return; const travel = Math.max(1, track.scrollWidth - innerWidth); const position = Math.max(0, Math.min(1, (card.offsetLeft - innerWidth * .15) / travel)); window.scrollTo({top: window.scrollY + journey.getBoundingClientRect().top + (journey.offsetHeight - innerHeight) * (.16 + .72 * position), behavior:'smooth'}); });
+  const resize = () => { resizeJourney(); schedule(); };
+  addEventListener('scroll', schedule, {passive:true});
+  addEventListener('resize', resize);
+  allowPinnedJourney.addEventListener('change', resize);
+  document.fonts.ready.then(resize);
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(journeyContent);
+  track.addEventListener('focusin', event => {
+   if (!pinned) return;
+   const card = event.target.closest('.journey-card');
+   if (!card) return;
+   const { left, right, top, bottom } = event.target.getBoundingClientRect();
+   const isVisible = left >= 0 && right <= innerWidth && top >= 0 && bottom <= innerHeight;
+   if (isVisible && Number(journey.style.getPropertyValue('--journey-opacity')) > .9) return;
+   const travel = Math.max(1, track.scrollWidth - innerWidth);
+   const position = Math.max(0, Math.min(1, (card.offsetLeft - innerWidth * .07) / travel));
+   const start = scrollY + journey.getBoundingClientRect().top;
+   scrollTo({top: start + (journey.offsetHeight - innerHeight) * (.16 + .72 * position), behavior:'instant'});
+   updateJourney();
+  });
+  resizeJourney();
   updateJourney();
  }
 
