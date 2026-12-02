@@ -673,8 +673,9 @@
 }
 
 .postcard-photo img {
-  width: 145%;
-  transform: translate(-50%, -40%);
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .rank-dialog h2 {
