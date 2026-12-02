@@ -247,8 +247,8 @@
 
 .envelope-flap {
   z-index: 4;
-  height: 36%;
-  clip-path: polygon(0 0, 100% 0, 54% 96%, 50% 100%, 46% 96%);
+  height: calc((100% - var(--mouth) - var(--envelope-base)) * .55);
+  clip-path: polygon(0 0, 100% 0, 58% 100%, 42% 100%);
   background: linear-gradient(165deg, #e9a2bf, #cc6b91);
   transform-origin: center top;
   transition: transform .43s cubic-bezier(.4, 0, .24, 1) .36s, z-index 0s .5s;
