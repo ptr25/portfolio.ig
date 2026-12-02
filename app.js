@@ -31,19 +31,18 @@
 
  const mailToggle = document.getElementById('mail-toggle');
  const mailSection = document.getElementById('moments');
- const mailHeading = document.getElementById('moments-title');
+ const mailStage = mailSection?.querySelector('.mail-stage');
  const memoryCards = document.getElementById('memory-cards');
- const postcard = document.getElementById('pranathi-postcard');
+ const postcard = document.getElementById('postcard-reveal');
  const mailAction = mailToggle?.querySelector('.mail-action');
- if (mailSection && mailToggle && mailHeading && memoryCards && postcard && mailAction) {
+ if (mailSection && mailToggle && mailStage && memoryCards && postcard && mailAction) {
   mailToggle.addEventListener('click', () => {
    const open = mailSection.classList.toggle('is-open');
-   mailHeading.hidden = !open;
    postcard.hidden = !open;
    memoryCards.setAttribute('aria-hidden', String(!open));
    mailToggle.setAttribute('aria-expanded', String(open));
-   mailAction.textContent = open ? 'Close the letter' : 'A small letter from Pranathi';
-   if (open && mailHeading.getBoundingClientRect().top < 12) {
+   mailAction.textContent = open ? 'Close the postcard' : 'A small postcard from Pranathi';
+   if (open && mailStage.getBoundingClientRect().top < 12) {
     mailSection.scrollIntoView({block:'start', behavior: reduced ? 'instant' : 'smooth'});
    }
   });
