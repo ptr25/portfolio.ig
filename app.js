@@ -152,55 +152,74 @@
 
  const journey = document.querySelector('.journey');
  const track = document.querySelector('.journey-track');
- const journeyContent = document.querySelector('.journey-content');
+ const journeyViewport = document.querySelector('.journey-viewport');
  const journeySticky = document.querySelector('.journey-sticky');
  const allowPinnedJourney = window.matchMedia('(prefers-reduced-motion: no-preference)');
- if (journey && track && journeyContent && journeySticky) {
+ if (journey && track && journeyViewport && journeySticky) {
+  const clamp = value => Math.max(0, Math.min(1, value));
   let scheduled = false;
-  let pinned = false;
-  const resizeJourney = () => {
-   journey.classList.toggle('is-scroll-driven', allowPinnedJourney.matches);
-   pinned = allowPinnedJourney.matches && journeyContent.offsetHeight <= journeySticky.clientHeight;
-   journey.classList.toggle('is-scroll-driven', pinned);
-   if (pinned) {
-    const travel = Math.max(0, track.scrollWidth - innerWidth);
-    journey.style.height = `${innerHeight + travel / .72}px`;
-   } else {
-    journey.style.removeProperty('height');
-   }
-  };
+  let scrollRange;
+
   const updateJourney = () => {
    scheduled = false;
-   if (!pinned) return;
-   const rect = journey.getBoundingClientRect();
-   const progress = Math.max(0, Math.min(1, -rect.top / Math.max(1, journey.offsetHeight - innerHeight)));
-   const travel = Math.max(0, track.scrollWidth - innerWidth);
-   journey.style.setProperty('--orb-scale', String(Math.min(1, .025 + progress * 8)));
-   journey.style.setProperty('--bow-background', String(Math.min(1, Math.max(0, (progress - .015) * 15))));
-   journey.style.setProperty('--journey-opacity', String(Math.min(1, Math.max(0, (progress - .04) * 9))));
-   journey.style.setProperty('--journey-x', `${-travel * Math.min(1, Math.max(0, (progress - .16) / .72))}px`);
+   if (!scrollRange) return;
+   const { rest, bloom, entry, travel, sweep, length } = scrollRange;
+   const scrolled = -journey.getBoundingClientRect().top;
+   const reveal = clamp((Math.min(scrolled, length - scrolled) - rest) / bloom);
+   const eased = reveal * reveal * (3 - 2 * reveal);
+   const opacity = clamp((reveal - .42) / .52);
+   const across = clamp((scrolled - entry) / Math.max(1, sweep));
+   journey.style.setProperty('--orb-scale', String(.035 + .965 * eased));
+   journey.style.setProperty('--bow-background', String(clamp((reveal - .22) / .68)));
+   journey.style.setProperty('--journey-opacity', String(opacity));
+   journey.style.setProperty('--journey-interaction', opacity > .9 ? 'auto' : 'none');
+   journey.style.setProperty('--journey-x', `${-travel * across}px`);
   };
-  const schedule = () => { if (!scheduled) { scheduled = true; requestAnimationFrame(updateJourney); } };
-  const resize = () => { resizeJourney(); schedule(); };
+  const schedule = () => {
+   if (!scheduled) {
+    scheduled = true;
+    requestAnimationFrame(updateJourney);
+   }
+  };
+  const resize = () => {
+   const pinned = allowPinnedJourney.matches;
+   journey.classList.toggle('is-scroll-driven', pinned);
+   if (!pinned) {
+    scrollRange = null;
+    journey.style.removeProperty('height');
+    return;
+   }
+   const height = journeySticky.clientHeight;
+   const rest = Math.round(height * .18);
+   const bloom = Math.max(160, Math.round(height * .58));
+   const entry = rest + bloom;
+   const travel = Math.max(0, track.scrollWidth - journeyViewport.clientWidth);
+   const sweep = travel / .9;
+   const length = 2 * entry + sweep;
+   scrollRange = { rest, bloom, entry, travel, sweep, length };
+   journey.style.height = `${height + length}px`;
+   schedule();
+  };
   addEventListener('scroll', schedule, {passive:true});
   addEventListener('resize', resize);
   allowPinnedJourney.addEventListener('change', resize);
   document.fonts.ready.then(resize);
-  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(journeyContent);
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(journeyViewport);
   track.addEventListener('focusin', event => {
-   if (!pinned) return;
+   if (!scrollRange) return;
    const card = event.target.closest('.journey-card');
    if (!card) return;
    const { left, right, top, bottom } = event.target.getBoundingClientRect();
    const isVisible = left >= 0 && right <= innerWidth && top >= 0 && bottom <= innerHeight;
    if (isVisible && Number(journey.style.getPropertyValue('--journey-opacity')) > .9) return;
-   const travel = Math.max(1, track.scrollWidth - innerWidth);
-   const position = Math.max(0, Math.min(1, (card.offsetLeft - innerWidth * .07) / travel));
+   const { entry, travel, sweep } = scrollRange;
+   const gutter = parseFloat(getComputedStyle(track).paddingLeft);
+   const position = clamp((card.offsetLeft - gutter) / Math.max(1, travel));
    const start = scrollY + journey.getBoundingClientRect().top;
-   scrollTo({top: start + (journey.offsetHeight - innerHeight) * (.16 + .72 * position), behavior:'instant'});
+   scrollTo({top: start + entry + sweep * position, behavior:'instant'});
    updateJourney();
   });
-  resizeJourney();
+  resize();
   updateJourney();
  }
 
