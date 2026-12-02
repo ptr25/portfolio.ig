@@ -115,9 +115,8 @@
   button.addEventListener('click', () => dialog?.showModal());
  });
 
- const clubTabList = document.querySelector('.journey-tabs');
- if (clubTabList) {
-  const tabs = Array.from(clubTabList.querySelectorAll('button'));
+ document.querySelectorAll('.journey-tabs').forEach(tabList => {
+  const tabs = Array.from(tabList.querySelectorAll('button'));
   const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
   const selectTab = selected => {
    tabs.forEach((tab, index) => {
@@ -127,7 +126,7 @@
     panels[index].hidden = !active;
    });
   };
-  clubTabList.setAttribute('role', 'tablist');
+  tabList.setAttribute('role', 'tablist');
   tabs.forEach((tab, index) => {
    tab.setAttribute('role', 'tab');
    panels[index].setAttribute('role', 'tabpanel');
@@ -135,7 +134,7 @@
    panels[index].tabIndex = 0;
    tab.addEventListener('click', () => selectTab(tab));
   });
-  clubTabList.addEventListener('keydown', event => {
+  tabList.addEventListener('keydown', event => {
    const index = tabs.indexOf(event.target);
    const offsets = { ArrowLeft: -1, ArrowRight: 1 };
    let nextIndex;
@@ -148,7 +147,7 @@
    tabs[nextIndex].focus();
   });
   selectTab(tabs[0]);
- }
+ });
 
  const journey = document.querySelector('.journey');
  const track = document.querySelector('.journey-track');

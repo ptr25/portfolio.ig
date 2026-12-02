@@ -648,39 +648,11 @@
   clip-path: polygon(0 0, 100% 0, 100% 100%, 35% 100%, 34% 86%, 23% 76%, 0 73%);
 }
 
-.painting-gallery {
-  width: min(760px, 100%);
-  margin: clamp(52px, 8vw, 105px) auto 0;
-}
-
-.painting-gallery h3 {
-  margin: 0 0 23px;
-  font: 800 clamp(25px, 5vw, 42px)/1.1 'Syne', sans-serif;
-}
-.painting-gallery p { margin: 28px 0 0; }
-.painting-prints {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(10px, 3vw, 22px);
-}
-.painting-prints a {
-  display: block;
-  padding: clamp(5px, 1.4vw, 11px);
-  border-radius: 4px;
-  background: #fff8f4;
-  box-shadow: 0 6px 15px #47243822;
-}
-.painting-prints img {
-  display: block;
-  width: 100%;
-  height: clamp(140px, 28vw, 252px);
-  object-fit: contain;
-  background: #faedef;
-}
-
 .journey-chapter { width: min(520px, calc(100vw - max(14vw, 48px))); }
 .journey-card p + p { margin-top: 9px; }
 .journey-card .journey-link { align-self: flex-start; }
+.journey-card .art-dedication { margin-top: 14px; }
+.journey-card .voice-clipping { align-self: flex-start; margin-top: 0; }
 .journey-prints {
   display: grid;
   grid-auto-columns: minmax(0, 1fr);
@@ -728,6 +700,7 @@
 }
 .journey-tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   margin: 0 0 12px;
 }
@@ -788,7 +761,6 @@
     padding: 28px 24px 24px;
   }
   .postcard-photo { width: 100px; }
-  .painting-prints { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
