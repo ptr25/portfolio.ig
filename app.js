@@ -61,6 +61,7 @@
   updateDock();
  }
  const navLinks = document.querySelectorAll('.section-dock a');
+ const dockSection = link => link.dataset.section || link.hash.slice(1);
  const highlight = document.querySelector('.dock-highlight');
  const moveHighlight = () => {
   const current = dock?.querySelector('a[aria-current]');
@@ -83,13 +84,13 @@
   const navObserver = new IntersectionObserver(entries => {
    entries.forEach(entry => {
     if (entry.isIntersecting) navLinks.forEach(link => {
-     if (link.getAttribute('href') === `#${entry.target.id}`) link.setAttribute('aria-current', 'location');
+     if (dockSection(link) === entry.target.id) link.setAttribute('aria-current', 'location');
      else link.removeAttribute('aria-current');
     });
     if (entry.isIntersecting) requestAnimationFrame(moveHighlight);
    });
   }, {rootMargin:'-30% 0px -55% 0px'});
-  navLinks.forEach(link => { const section = document.querySelector(link.getAttribute('href')); if (section) navObserver.observe(section); });
+  navLinks.forEach(link => { const section = document.getElementById(dockSection(link)); if (section) navObserver.observe(section); });
  }
  const trackEl = document.getElementById('spotify-track');
  const artistEl = document.getElementById('spotify-artist');
