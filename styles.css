@@ -536,7 +536,7 @@
 .section-dock svg{width:20px;height:20px;flex:none}
 .section-dock a span{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .25s ease,opacity .2s,margin .25s}
 .section-dock a[aria-current]{gap:0;color:#a80e47;background:rgba(244,212,223,.88)}
-.section-dock a[aria-current] span,.section-dock a:focus-visible span{max-width:90px;opacity:1;margin-left:8px}
+.section-dock a[aria-current] span,.section-dock a:focus-visible span{max-width:120px;opacity:1;margin-left:8px}
 .section-dock a:hover,.section-dock a:focus-visible{color:#a80e47;background:rgba(244,212,223,.72)}
 @media(max-width:700px){.section-dock{padding:6px;gap:1px}.section-dock a{min-width:37px;height:38px;padding:0 9px;font-size:11px}.section-dock svg{width:18px;height:18px}}
 @media(prefers-reduced-motion:reduce){.section-dock a,.section-dock a span{transition:none}}
