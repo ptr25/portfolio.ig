@@ -868,5 +868,4 @@
   .postcard-reveal:not([hidden]) .postcard-paper { animation: none; }
 }
 
-.email-envelope-fill { fill: var(--ink); }
-.contact-tile:is(:hover, :focus-visible) .email-envelope-fill { fill: var(--yellow); }
+.email-envelope-fill { fill: currentColor; }
