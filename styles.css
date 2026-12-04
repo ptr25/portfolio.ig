@@ -692,65 +692,8 @@
   color: #86183f;
   font: 800 clamp(24px, 4vw, 42px)/1.08 'Syne', sans-serif;
 }
-.postcard-header {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-
-.postcard-nickname { margin: 0; }
+.postcard-nickname { grid-column: 1 / -1; margin: 0; }
 .postcard-nickname strong { color: #86183f; }
-
-.postcard-stamps {
-  position: relative;
-  flex: 0 0 clamp(89px, 39cqi, 116px);
-  height: 51px;
-  user-select: none;
-}
-
-.postcard-floral-stamp {
-  position: absolute;
-  top: 0;
-  right: 1px;
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 36px;
-  border: 3px dotted #fff9ea;
-  background: #e9b4be;
-  box-shadow: 0 1px 3px #743f453d;
-  color: #943a5d;
-  font: 19px/1 Georgia, serif;
-  transform: rotate(9deg);
-}
-
-.postcard-postmark {
-  position: absolute;
-  top: 9px;
-  left: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 80px;
-  height: 38px;
-  border: 3px double currentColor;
-  border-radius: 50%;
-  color: #aa4568;
-  font: 700 6px/1.25 'DM Sans', Arial, sans-serif;
-  letter-spacing: .07em;
-  opacity: .66;
-  transform: rotate(-15deg);
-  mix-blend-mode: multiply;
-}
-
-.postcard-postmark-place {
-  border-block: 1px solid currentColor;
-  padding-inline: 2px;
-  font-size: 7px;
-}
 
 .postcard-copy dl { margin: 0; }
 .postcard-copy dl div {
