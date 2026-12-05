@@ -52,6 +52,7 @@
  const hero = document.getElementById('home');
  if (dock && hero) {
   const links = [...dock.querySelectorAll('a[href^="#"]')];
+  const labels = links.map(link => link.querySelector('span'));
   const sections = links.map(link => ({
    link,
    section: document.getElementById(link.hash.slice(1))
@@ -60,6 +61,17 @@
   let navigating = false;
   let settleTimer;
   let frame = 0;
+
+  const measureLabels = () => {
+   const range = document.createRange();
+   const widths = labels.map(label => {
+    range.selectNodeContents(label);
+    return Math.ceil(range.getBoundingClientRect().width);
+   });
+   labels.forEach((label, index) => {
+    label.style.setProperty('--dock-label-width', `${widths[index]}px`);
+   });
+  };
 
   const select = link => {
    if (current === link) return;
@@ -123,7 +135,12 @@
   }, {passive:true});
   addEventListener('wheel', finishNavigation, {passive:true});
   addEventListener('touchmove', finishNavigation, {passive:true});
-  addEventListener('resize', scheduleSync);
+  addEventListener('resize', () => {
+   measureLabels();
+   scheduleSync();
+  });
+  document.fonts.ready.then(measureLabels);
+  measureLabels();
   syncDock();
  }
  const trackEl = document.getElementById('spotify-track');

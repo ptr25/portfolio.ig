@@ -551,8 +551,7 @@
 
 .section-dock a {
   flex: none;
-  display: grid;
-  grid-template-columns: auto minmax(0, 0fr);
+  display: flex;
   align-items: center;
   column-gap: 0;
   height: 42px;
@@ -564,19 +563,19 @@
   letter-spacing: .01em;
   line-height: 1;
   text-decoration: none;
-  transition: grid-template-columns var(--dock-duration) var(--dock-ease),
-    column-gap var(--dock-duration) var(--dock-ease),
+  transition: column-gap var(--dock-duration) var(--dock-ease),
     background-color var(--dock-duration) ease, color var(--dock-duration) ease;
 }
 
-.section-dock svg { width: 20px; height: 20px; }
+.section-dock svg { flex: none; width: 20px; height: 20px; }
 
 .section-dock a span {
-  min-width: 0;
+  flex: none;
+  width: 0;
   overflow: hidden;
   white-space: nowrap;
   opacity: 0;
-  transition: opacity .2s ease;
+  transition: width var(--dock-duration) var(--dock-ease), opacity .2s ease;
 }
 
 .section-dock a:is(:hover, :focus-visible, [aria-current]) {
@@ -588,12 +587,14 @@
 
 .section-dock:not(:has(a:focus-visible)) a[aria-current],
 .section-dock a:focus-visible {
-  grid-template-columns: auto minmax(0, 1fr);
   column-gap: 8px;
 }
 
 .section-dock:not(:has(a:focus-visible)) a[aria-current] span,
-.section-dock a:focus-visible span { opacity: 1; }
+.section-dock a:focus-visible span {
+  width: var(--dock-label-width, auto);
+  opacity: 1;
+}
 
 @media (max-width: 700px) {
   .section-dock { bottom: 10px; padding: 6px; gap: 1px; }
@@ -602,7 +603,7 @@
 }
 
 @media (max-width: 380px) {
-  .section-dock a { padding-inline: 6px; }
+  .section-dock a { padding-inline: 5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
