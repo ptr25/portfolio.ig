@@ -603,7 +603,7 @@
 }
 
 @media (max-width: 380px) {
-  .section-dock a { padding-inline: 5px; }
+  .section-dock a { padding-inline: 4px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
