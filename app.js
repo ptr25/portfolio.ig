@@ -51,46 +51,80 @@
  const dock = document.querySelector('.section-dock');
  const hero = document.getElementById('home');
  if (dock && hero) {
-  const updateDock = () => {
-   const visible = window.scrollY > Math.min(hero.offsetHeight * .55, 480);
+  const links = [...dock.querySelectorAll('a[href^="#"]')];
+  const sections = links.map(link => ({
+   link,
+   section: document.getElementById(link.hash.slice(1))
+  })).filter(({ section }) => section);
+  let current = dock.querySelector('[aria-current]');
+  let navigating = false;
+  let settleTimer;
+  let frame = 0;
+
+  const select = link => {
+   if (current === link) return;
+   current?.removeAttribute('aria-current');
+   link.setAttribute('aria-current', 'location');
+   current = link;
+  };
+
+  const syncDock = () => {
+   frame = 0;
+   const visible = scrollY > Math.min(hero.offsetHeight * .55, 480);
    dock.classList.toggle('dock-visible', visible);
    dock.inert = !visible;
+   if (navigating) return;
+
+   const readingLine = innerHeight * .35;
+   let nearest = -Infinity;
+   let active = links[0];
+   for (const { link, section } of sections) {
+    const { top } = section.getBoundingClientRect();
+    if (top <= readingLine && top > nearest) {
+     nearest = top;
+     active = link;
+    }
+   }
+   select(active);
   };
-  addEventListener('scroll', updateDock, {passive:true});
-  addEventListener('resize', updateDock);
-  updateDock();
- }
- const navLinks = document.querySelectorAll('.section-dock a');
- const dockSection = link => link.dataset.section || link.hash.slice(1);
- const highlight = document.querySelector('.dock-highlight');
- const moveHighlight = () => {
-  const current = dock?.querySelector('a[aria-current]');
-  if (!current || !highlight) return;
-  const dockRect = dock.getBoundingClientRect();
-  const linkRect = current.getBoundingClientRect();
-  highlight.style.transform = `translateX(${linkRect.left - dockRect.left + dock.scrollLeft - dock.clientLeft}px)`;
-  highlight.style.width = `${linkRect.width}px`;
-  highlight.style.height = `${linkRect.height}px`;
-  highlight.style.top = `${linkRect.top - dockRect.top - dock.clientTop}px`;
- };
- if (dock && highlight) {
-  moveHighlight();
-  requestAnimationFrame(() => highlight.classList.add('ready'));
-  if ('ResizeObserver' in window) { const observer = new ResizeObserver(moveHighlight); observer.observe(dock); navLinks.forEach(link => observer.observe(link)); }
-  addEventListener('resize', moveHighlight);
-  dock.addEventListener('scroll', moveHighlight, {passive:true});
- }
- if ('IntersectionObserver' in window) {
-  const navObserver = new IntersectionObserver(entries => {
-   entries.forEach(entry => {
-    if (entry.isIntersecting) navLinks.forEach(link => {
-     if (dockSection(link) === entry.target.id) link.setAttribute('aria-current', 'location');
-     else link.removeAttribute('aria-current');
-    });
-    if (entry.isIntersecting) requestAnimationFrame(moveHighlight);
-   });
-  }, {rootMargin:'-30% 0px -55% 0px'});
-  navLinks.forEach(link => { const section = document.getElementById(dockSection(link)); if (section) navObserver.observe(section); });
+
+  const scheduleSync = () => {
+   if (!frame) frame = requestAnimationFrame(syncDock);
+  };
+  const finishNavigation = () => {
+   clearTimeout(settleTimer);
+   navigating = false;
+   scheduleSync();
+  };
+  const waitForScrollToSettle = () => {
+   clearTimeout(settleTimer);
+   settleTimer = setTimeout(finishNavigation, 150);
+  };
+  const startNavigation = link => {
+   // Keep the destination selected while native smooth scrolling passes other sections.
+   select(link);
+   navigating = true;
+   waitForScrollToSettle();
+  };
+
+  links.forEach(link => link.addEventListener('click', event => {
+   if (event.defaultPrevented || event.button !== 0 ||
+       event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+   startNavigation(link);
+  }));
+  addEventListener('hashchange', () => {
+   const destination = links.find(link => link.hash === location.hash);
+   if (destination) startNavigation(destination);
+   else finishNavigation();
+  });
+  addEventListener('scroll', () => {
+   if (navigating) waitForScrollToSettle();
+   scheduleSync();
+  }, {passive:true});
+  addEventListener('wheel', finishNavigation, {passive:true});
+  addEventListener('touchmove', finishNavigation, {passive:true});
+  addEventListener('resize', scheduleSync);
+  syncDock();
  }
  const trackEl = document.getElementById('spotify-track');
  const artistEl = document.getElementById('spotify-artist');

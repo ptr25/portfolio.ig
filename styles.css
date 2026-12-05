@@ -59,7 +59,6 @@
 /* Match the opening background to the contact section. */
 .hero{background:#dfc5d0}.hero-name>p{color:#2c2e39}
 
-
 /* Fuchsia shadows and a synchronized, smooth contact-card drop. */
 .contact-tile{box-shadow:9px 9px 0 #d8125b}
 .contact-tile:hover{box-shadow:4px 4px 0 #d8125b}
@@ -486,17 +485,13 @@
 }
 
 /* Floating section navigation and scroll-driven journey. */
-.section-dock{position:fixed;z-index:90;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:4px;padding:8px;background:#fffaf8ee;border:1px solid #e8c4d1;border-radius:18px;box-shadow:0 8px 30px #2c2e392b;backdrop-filter:blur(12px);max-width:calc(100vw - 24px)}
-.section-dock a{color:#2c2e39;text-decoration:none;font-weight:700;font-size:13px;padding:10px 13px;border-radius:11px;white-space:nowrap}.section-dock a:hover,.section-dock a:focus-visible{background:#f5d4e0;color:#a80e47}
+
 .journey{height:400vh;background:#dfc5d0;position:relative}.journey-sticky{height:100svh;position:sticky;top:0;overflow:hidden;display:flex;align-items:center}.journey-orb{position:absolute;left:50%;top:50%;width:160vmax;height:160vmax;border-radius:50%;background:#f8e8ed;transform:translate(-50%,-50%) scale(var(--orb-scale,.04));will-change:transform}.journey-content{position:relative;width:100%;opacity:var(--journey-opacity,0);padding:6vh 0 12vh}.journey-heading{padding:0 max(7vw,24px);color:#2c2e39}.journey-heading>span{font-size:12px;letter-spacing:.2em;font-weight:700;color:#b51650}.journey-heading h2{font:800 clamp(42px,7vw,94px)/1 'Syne',sans-serif;letter-spacing:-.05em;margin:12px 0}.journey-heading h2 span{color:#d8125b}.journey-heading p{font-size:14px}.journey-viewport{overflow:hidden;padding:30px 0}.journey-track{display:flex;gap:22px;width:max-content;padding:0 max(7vw,24px);transform:translateX(var(--journey-x,0px));will-change:transform}.journey-card{flex:none;width:min(360px,75vw);min-height:250px;padding:30px;background:#fffaf8;border:2px solid #2c2e39;border-radius:18px;box-shadow:7px 7px 0 #d883a3;color:#2c2e39}.journey-card>span{color:#b51650;font-weight:800;letter-spacing:.1em}.journey-card h3{font:800 29px/1.1 'Syne',sans-serif;margin:28px 0 14px}.journey-card p{line-height:1.5}.journey-end a{display:inline-block;margin-top:15px;font-weight:700;color:#a80e47}.footer{padding-bottom:100px}
-@media(max-width:700px){.section-dock{width:calc(100% - 20px);overflow-x:auto;justify-content:flex-start;bottom:10px}.section-dock a{font-size:12px;padding:10px}.journey-card{min-height:220px}.journey-heading h2{font-size:44px}}
+@media(max-width:700px){.journey-card{min-height:220px}.journey-heading h2{font-size:44px}}
 @media(prefers-reduced-motion:reduce){.journey{height:auto}.journey-sticky{position:relative;height:auto;display:block}.journey-orb{display:none}.journey-content{opacity:1;padding:65px 0;background:#f8e8ed}.journey-viewport{overflow-x:auto}.journey-track{transform:none}.journey-card{min-height:200px}}
 
-.section-dock{gap:2px;padding:6px 8px;border-radius:999px;background:#fffaf7ed;border:1px solid #eed4dd;box-shadow:0 8px 28px #5e30401e,0 2px 6px #5e30400c}
-.section-dock a{font-size:12px;letter-spacing:.01em;padding:10px 15px;border-radius:999px;color:#51424a;transition:background .2s,color .2s}
-.section-dock a[aria-current],.section-dock a:hover,.section-dock a:focus-visible{background:#f3d6df;color:#a80e47}
 .dock-flower{display:grid;place-items:center;color:#c35d83;font-size:20px;width:34px;flex:none}
-@media(max-width:700px){.section-dock{width:auto;max-width:calc(100% - 20px);padding:5px;scrollbar-width:none}.section-dock::-webkit-scrollbar{display:none}.section-dock a{font-size:11px;padding:9px 10px}.dock-flower{width:25px;font-size:17px}}
+@media(max-width:700px){.dock-flower{width:25px;font-size:17px}}
 
 /* The bow grows into the timeline and returns at the other end. */
 .journey {
@@ -515,31 +510,105 @@
   background: var(--journey-bow) center / contain no-repeat;
   opacity: calc(1 - var(--bow-background, 0));
 }
-.section-dock{left:18px;bottom:18px;transform:none;gap:2px;padding:6px;border-radius:24px;overflow-x:auto;justify-content:flex-start}
-.section-dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:56px;padding:8px 9px;border-radius:17px;font-size:10px;font-weight:700;line-height:1}
-.section-dock svg{width:20px;height:20px;flex:none}
-.section-dock a[aria-current]{background:#f3d6df;color:#a80e47}
-@media(max-width:700px){.section-dock{left:10px;bottom:10px;max-width:calc(100% - 20px);width:auto}.section-dock a{min-width:48px;padding:7px 6px;font-size:9px}.section-dock svg{width:19px;height:19px}}
+
 .crevix-trigger{border:0;background:none;padding:0;color:#a80e47;text-decoration:underline;text-underline-offset:4px;font:inherit;text-transform:inherit;letter-spacing:inherit;cursor:pointer}.crevix-dialog{width:min(440px,calc(100% - 32px));border:1px solid #e4bac9;border-radius:20px;padding:32px;background:#fffaf8;color:#2c2e39;box-shadow:0 16px 60px #2c2e3940}.crevix-dialog::backdrop{background:#2c2e3980}.crevix-dialog h2{font:800 27px/1.1 'Syne',sans-serif;margin:0 30px 12px 0}.crevix-dialog h2 span{color:#d8125b}.crevix-dialog p{font-size:14px}.crevix-dialog>a{display:block;padding:13px 16px;margin-top:10px;border-radius:12px;background:#f7e2e9;color:#852342;font-weight:700;text-decoration:none}.crevix-dialog>a:hover{background:#efd0dc}.crevix-close{position:absolute;top:17px;right:20px;border:0;background:none;color:#852342;font-size:28px;cursor:pointer}
 
-/* Align the floating navigation with the hero text. */
-@media(min-width:701px){.section-dock{left:max(35px,calc((100vw - 1120px)/2));max-width:calc(100vw - max(35px, (100vw - 1120px)/2) - 12px)}}
-@media(max-width:700px){.section-dock{left:max(27px,calc((100vw - 430px)/2));max-width:calc(100vw - max(27px, (100vw - 430px)/2) - 10px)}}
-@media(max-width:380px){.section-dock{left:20px;max-width:calc(100vw - 30px)}}
 .hero .listening{background:#ecc6d6;min-width:0}.listening-label{display:block;font-size:clamp(19px,2vw,25px);line-height:1.25}.listening-track{display:block;margin-top:12px;color:#fff;background:#2c2e39;border-radius:15px;padding:7px 11px;font-size:clamp(16px,1.8vw,22px);line-height:1.2;overflow-wrap:anywhere}.listening-artist{margin-top:8px;font-size:14px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
 /* Align the track title and artist with the listening heading. */
 .listening{text-align:left}.listening-track{width:fit-content;max-width:calc(100% + 11px);margin-left:-11px;text-align:left}.listening-artist{color:#d8125b;text-align:left}
 
-/* Translucent dock with a pill for the current section. */
-.section-dock{gap:3px;padding:7px 9px;border:1px solid #fff9;border-radius:999px;background:rgba(255,250,248,.72);box-shadow:0 10px 32px #70425124;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.section-dock a{flex:none;display:flex;flex-direction:row;gap:0;min-width:42px;height:42px;padding:0 11px;border-radius:999px;color:#9e6b7e;font-size:12px;line-height:1;transition:background .25s,color .25s}
-.section-dock svg{width:20px;height:20px;flex:none}
-.section-dock a span{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .25s ease,opacity .2s,margin .25s}
-.section-dock a[aria-current]{gap:0;color:#a80e47;background:rgba(244,212,223,.88)}
-.section-dock a[aria-current] span,.section-dock a:focus-visible span{max-width:120px;opacity:1;margin-left:8px}
-.section-dock a:hover,.section-dock a:focus-visible{color:#a80e47;background:rgba(244,212,223,.72)}
-@media(max-width:700px){.section-dock{padding:6px;gap:1px}.section-dock a{min-width:37px;height:38px;padding:0 9px;font-size:11px}.section-dock svg{width:18px;height:18px}}
-@media(prefers-reduced-motion:reduce){.section-dock a,.section-dock a span{transition:none}}
+/* The active pill follows its own link as the label expands. */
+.section-dock {
+  --dock-duration: .28s;
+  --dock-ease: cubic-bezier(.25, .8, .25, 1);
+  position: fixed;
+  z-index: 90;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  max-width: calc(100% - 20px);
+  padding: 7px 9px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border: 1px solid #fff9;
+  border-radius: 999px;
+  background: rgba(255, 250, 248, .72);
+  box-shadow: 0 10px 32px #70425124;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition: opacity .25s ease, transform .25s ease, visibility .25s;
+}
+
+.js .section-dock:not(.dock-visible) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, 12px);
+}
+
+.section-dock a {
+  flex: none;
+  display: grid;
+  grid-template-columns: auto minmax(0, 0fr);
+  align-items: center;
+  column-gap: 0;
+  height: 42px;
+  padding: 0 11px;
+  border-radius: 999px;
+  color: #9e6b7e;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  line-height: 1;
+  text-decoration: none;
+  transition: grid-template-columns var(--dock-duration) var(--dock-ease),
+    column-gap var(--dock-duration) var(--dock-ease),
+    background-color var(--dock-duration) ease, color var(--dock-duration) ease;
+}
+
+.section-dock svg { width: 20px; height: 20px; }
+
+.section-dock a span {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+
+.section-dock a:is(:hover, :focus-visible, [aria-current]) {
+  background: rgba(244, 212, 223, .88);
+  color: #a80e47;
+}
+
+.section-dock a:focus-visible { outline-offset: -2px; }
+
+.section-dock:not(:has(a:focus-visible)) a[aria-current],
+.section-dock a:focus-visible {
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 8px;
+}
+
+.section-dock:not(:has(a:focus-visible)) a[aria-current] span,
+.section-dock a:focus-visible span { opacity: 1; }
+
+@media (max-width: 700px) {
+  .section-dock { bottom: 10px; padding: 6px; gap: 1px; }
+  .section-dock a { height: 38px; padding-inline: 9px; font-size: 11px; }
+  .section-dock svg { width: 18px; height: 18px; }
+}
+
+@media (max-width: 380px) {
+  .section-dock a { padding-inline: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-dock, .section-dock a, .section-dock a span { transition: none; }
+}
+
 /* Keep the longer journey readable on shorter screens. */
 .journey-card{display:flex;flex-direction:column;justify-content:flex-start}.journey-card p{margin:0;line-height:1.45}.journey-card a{margin-top:16px;color:#a80e47;font-size:14px;font-weight:700;text-underline-offset:4px}.journey-heading h2{font-size:clamp(38px,5.8vw,82px)}
 @media(max-height:650px){.journey-content{padding:2vh 0 9vh}.journey-heading h2{font-size:clamp(34px,5vw,60px);margin:5px 0}.journey-heading p{margin:5px 0}.journey-viewport{padding:12px 0}.journey-card{min-height:0;padding:20px}.journey-card h3{margin:14px 0 8px;font-size:23px}.journey-card p{font-size:14px}}
@@ -547,14 +616,6 @@
 .journey-photo{margin:0;padding:12px;width:min(330px,72vw);align-self:stretch;justify-content:space-between;gap:10px}.journey-photo img{display:block;width:100%;height:clamp(145px,27vh,230px);object-fit:contain;background:#f5e5e9;border-radius:9px}.journey-photo figcaption{padding:0 4px 3px;font-size:13px;font-weight:700;color:#a80e47}
 @media(max-height:650px){.journey-photo{padding:9px}.journey-photo img{height:clamp(110px,23vh,170px)}}
 .journey-card .crevix-trigger{align-self:flex-start;margin-top:16px;font-size:14px;font-weight:700;text-align:left;line-height:1.3}
-/* Reveal the centered dock after leaving the top of the page. */
-@media all{.section-dock{left:50%;max-width:calc(100vw - 24px);transform:translateX(-50%);transition:opacity .25s ease,transform .25s ease,visibility .25s}.js .section-dock:not(.dock-visible){opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,12px)}}
-@media(prefers-reduced-motion:reduce){.section-dock{transition:none}}
-/* A single highlight moves between the dock items. */
-.section-dock .dock-highlight{position:absolute;left:0;top:0;width:0;height:0;border-radius:999px;background:rgba(244,212,223,.88);pointer-events:none;z-index:0}
-.section-dock .dock-highlight.ready{transition:transform .35s cubic-bezier(.22,1,.36,1),width .35s cubic-bezier(.22,1,.36,1),height .35s ease,top .35s ease}
-.section-dock a{position:relative;z-index:1}.section-dock a[aria-current]{background:transparent}.section-dock a[aria-current]:hover{background:transparent}
-@media(prefers-reduced-motion:reduce){.section-dock .dock-highlight.ready{transition:none}}
 
 .rank-dialog {
   position: fixed;
