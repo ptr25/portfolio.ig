@@ -186,12 +186,6 @@
   max-width: 540px;
 }
 
-.memory-heading {
-  margin: 0;
-  color: #86183f;
-  font: 700 clamp(20px, 4vw, 28px) / 1.15 'DM Sans', Arial, sans-serif;
-}
-
 .mail-stage {
   --mouth: 8%;
   --envelope-edge: 7%;
@@ -652,13 +646,8 @@
 }
 
 .postcard-reveal {
-  container-type: inline-size;
   width: min(80%, 300px);
   text-align: left;
-}
-.postcard-reveal:not([hidden]) {
-  display: grid;
-  gap: 13px;
 }
 
 .postcard-paper {
