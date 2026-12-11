@@ -87,6 +87,11 @@
    dock.inert = !visible;
    if (navigating) return;
 
+   if (visible && scrollY + innerHeight >= document.documentElement.scrollHeight - 1) {
+    select(sections.at(-1).link);
+    return;
+   }
+
    const readingLine = innerHeight * .35;
    let nearest = -Infinity;
    let active = links[0];
