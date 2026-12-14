@@ -148,6 +148,65 @@
   measureLabels();
   syncDock();
  }
+ const rabbitHole = document.getElementById('rabbit-hole');
+ if (rabbitHole) {
+  const headline = rabbitHole.querySelector('.rabbit-hole-headline a');
+  const shuffle = rabbitHole.querySelector('.rabbit-hole-shuffle');
+  const dot = rabbitHole.querySelector('.rabbit-hole-dot');
+  const api = 'https://hacker-news.firebaseio.com/v0';
+  let stories = [];
+  let remaining = [];
+  let currentId;
+
+  const getHackerNews = async (path, signal) => {
+   const response = await fetch(`${api}/${path}`, {cache:'no-store', signal});
+   if (!response.ok) throw new Error('Hacker News feed unavailable');
+   return response.json();
+  };
+  const showStory = ({ id, title, url }) => {
+   currentId = id;
+   headline.textContent = title;
+   headline.title = title;
+   headline.href = /^https?:\/\//i.test(url || '') ? url : `https://news.ycombinator.com/item?id=${id}`;
+  };
+  const setFeedStatus = (live, label) => {
+   rabbitHole.classList.toggle('is-live', live);
+   dot.setAttribute('aria-label', label);
+   dot.title = label;
+  };
+  const refreshStories = async () => {
+   try {
+    const signal = AbortSignal.timeout?.(10000);
+    const ids = await getHackerNews('topstories.json', signal);
+    const items = await Promise.allSettled(ids.slice(0, 12).map(id => getHackerNews(`item/${id}.json`, signal)));
+    const fresh = items.map(item => item.value).filter(story =>
+     story?.type === 'story' && !story.dead && !story.deleted &&
+     Number.isSafeInteger(story.id) && typeof story.title === 'string' && story.title.trim()
+    );
+    if (!fresh.length) throw new Error('No trending stories available');
+
+    stories = fresh;
+    showStory(stories.find(story => story.id !== currentId) || stories[0]);
+    remaining = stories.filter(story => story.id !== currentId);
+    shuffle.disabled = stories.length < 2;
+    setFeedStatus(true, 'Live Hacker News feed');
+   } catch {
+    if (!stories.length) headline.textContent = 'Browse Hacker News ↗';
+    setFeedStatus(false, stories.length ? 'Showing the last update' : 'Hacker News feed unavailable');
+   }
+  };
+
+  shuffle.addEventListener('click', () => {
+   if (!remaining.length) remaining = stories.filter(story => story.id !== currentId);
+   if (!remaining.length) return;
+   const [story] = remaining.splice(Math.floor(Math.random() * remaining.length), 1);
+   showStory(story);
+  });
+  headline.textContent = 'Finding a story…';
+  refreshStories();
+  setInterval(refreshStories, 15 * 60 * 1000);
+ }
+
  const trackEl = document.getElementById('spotify-track');
  const artistEl = document.getElementById('spotify-artist');
  if (trackEl && artistEl) {
