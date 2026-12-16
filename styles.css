@@ -160,7 +160,6 @@
 .hero .rabbit-hole {
  display: flex;
  flex-direction: column;
- justify-content: space-between;
  gap: 9px;
  background: #f8e5ed;
 }
@@ -191,44 +190,7 @@
 
 .rabbit-hole-headline a:hover { color: #a80e47; }
 
-.rabbit-hole-footer,
-.rabbit-hole-source {
- display: flex;
- align-items: center;
- gap: 6px;
-}
-
-.rabbit-hole-footer { justify-content: space-between; }
-.rabbit-hole-source { color: #86183f; font-size: 11px; line-height: 1.15; }
-.rabbit-hole-dot { width: 7px; height: 7px; background: #a3a4ac; }
-.rabbit-hole.is-live .rabbit-hole-dot { background: #d8125b; }
-
-.rabbit-hole-shuffle {
- display: grid;
- flex: none;
- place-items: center;
- width: 32px;
- height: 32px;
- padding: 0;
- border: 0;
- border-radius: 50%;
- color: #86183f;
- background: #efd0dd;
-}
-
-.rabbit-hole-shuffle svg { width: 17px; height: 17px; }
-.rabbit-hole-shuffle:enabled:hover { color: #fff; background: #a80e47; }
-.rabbit-hole-shuffle:disabled { opacity: .45; cursor: default; }
-.rabbit-hole :is(a, button):focus-visible { outline-offset: 2px; }
-
-@keyframes rabbit-hole-pulse {
- 0%, 100% { box-shadow: 0 0 0 0 #d8125b00; }
- 40% { box-shadow: 0 0 0 4px #d8125b24; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
- .rabbit-hole.is-live .rabbit-hole-dot { animation: rabbit-hole-pulse 2s ease-out infinite; }
-}
+.rabbit-hole-headline a:focus-visible { outline-offset: 2px; }
 
 /* The envelope layers share a stage so the pocket can cover the prints. */
 .memory-mail {
