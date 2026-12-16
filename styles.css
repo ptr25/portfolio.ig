@@ -157,9 +157,17 @@
  .hero .github-age{font-size:25px}
 }
 
-.hero .rabbit-hole {
+/* Size both bento rows from the GitHub card so live text cannot stretch the grid. */
+.hero .widgets { grid-auto-rows: 1fr; }
+
+.hero .rabbit-hole,
+.hero .listening {
+ container-type: size;
  display: flex;
  flex-direction: column;
+}
+
+.hero .rabbit-hole {
  gap: 9px;
  background: #f8e5ed;
 }
@@ -542,9 +550,51 @@
 
 .crevix-trigger{border:0;background:none;padding:0;color:#a80e47;text-decoration:underline;text-underline-offset:4px;font:inherit;text-transform:inherit;letter-spacing:inherit;cursor:pointer}.crevix-dialog{width:min(440px,calc(100% - 32px));border:1px solid #e4bac9;border-radius:20px;padding:32px;background:#fffaf8;color:#2c2e39;box-shadow:0 16px 60px #2c2e3940}.crevix-dialog::backdrop{background:#2c2e3980}.crevix-dialog h2{font:800 27px/1.1 'Syne',sans-serif;margin:0 30px 12px 0}.crevix-dialog h2 span{color:#d8125b}.crevix-dialog p{font-size:14px}.crevix-dialog>a{display:block;padding:13px 16px;margin-top:10px;border-radius:12px;background:#f7e2e9;color:#852342;font-weight:700;text-decoration:none}.crevix-dialog>a:hover{background:#efd0dc}.crevix-close{position:absolute;top:17px;right:20px;border:0;background:none;color:#852342;font-size:28px;cursor:pointer}
 
-.hero .listening{background:#ecc6d6;min-width:0}.listening-label{display:block;font-size:clamp(19px,2vw,25px);line-height:1.25}.listening-track{display:block;margin-top:12px;color:#fff;background:#2c2e39;border-radius:15px;padding:7px 11px;font-size:clamp(16px,1.8vw,22px);line-height:1.2;overflow-wrap:anywhere}.listening-artist{margin-top:8px;font-size:14px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
-/* Align the track title and artist with the listening heading. */
-.listening{text-align:left}.listening-track{width:fit-content;max-width:calc(100% + 11px);margin-left:-11px;text-align:left}.listening-artist{color:#d8125b;text-align:left}
+.hero .listening {
+ align-items: flex-start;
+ gap: 6px;
+ background: #ecc6d6;
+ text-align: left;
+}
+
+.listening-label {
+ font-size: clamp(14px, 1.5vw, 18px);
+ line-height: 1.15;
+}
+
+.listening-track,
+.listening-artist {
+ display: -webkit-box;
+ -webkit-box-orient: vertical;
+ max-width: 100%;
+ overflow: hidden;
+ overflow-wrap: anywhere;
+ line-height: 1.15;
+}
+
+.listening-track {
+ -webkit-line-clamp: 2;
+ padding: 4px 8px;
+ color: #fff;
+ background: var(--ink);
+ border-radius: 12px;
+ font-size: clamp(14px, 1.4vw, 18px);
+}
+
+.listening-artist {
+ -webkit-line-clamp: 1;
+ color: #d8125b;
+ font-size: 12px;
+}
+
+@container (max-height: 86px) {
+ .rabbit-hole h2 { font-size: 16px; }
+ .rabbit-hole-headline { font-size: 14px; }
+ .rabbit-hole-headline a { -webkit-line-clamp: 2; }
+ .listening-label, .listening-track { font-size: 14px; }
+ .listening-track { -webkit-line-clamp: 1; padding-block: 3px; }
+ .listening-artist { font-size: 11px; }
+}
 
 /* The active pill follows its own link as the label expands. */
 .section-dock {

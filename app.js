@@ -203,6 +203,8 @@
      artistEl.textContent = 'on Spotify ♫';
     }
    } catch { trackEl.textContent = 'music is offline'; artistEl.textContent = 'on Spotify ♫'; }
+   trackEl.title = trackEl.textContent;
+   artistEl.title = artistEl.textContent;
   };
   updateListening(); setInterval(updateListening, 60000);
  }
